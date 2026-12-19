@@ -1,26 +1,550 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-soft: var(--surface-soft);
+  --color-surface: var(--surface);
+  --color-card: var(--surface-card);
+  --font-sans: var(--font-mulish);
+  --font-heading: var(--font-poppins);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --accent: #d1701f;
+  --surface: #ffffff;
+  --surface-soft: #f9f9f9;
+  --surface-card: #ffffff;
+  --ink: #000000;
+  --body: #767676;
+  --border-subtle: rgba(0, 0, 0, 0.1);
+}
+
+html.dark {
+  --surface: #111111;
+  --surface-soft: #191919;
+  --surface-card: #1f1f1f;
+  --ink: #ffffff;
+  --body: #b0b0b0;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-mulish), sans-serif;
+  font-size: 16px;
+  line-height: 30px;
+  letter-spacing: 0.5px;
+  color: var(--body);
+  background: var(--surface);
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: #999 var(--surface);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-poppins), sans-serif;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------- layout */
+.container-x {
+  width: 100%;
+  max-width: 1300px;
+  margin-inline: auto;
+  padding-inline: 40px;
+  position: relative;
+}
+@media (max-width: 1280px) {
+  .container-x {
+    padding-inline: 32px;
+  }
+}
+@media (max-width: 1024px) {
+  .container-x {
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+    line-height: 26px;
+  }
+  .container-x {
+    padding-inline: 18px;
+  }
+}
+@media (max-width: 480px) {
+  body {
+    font-size: 14.5px;
+    line-height: 24px;
+  }
+  .container-x {
+    padding-inline: 14px;
+  }
+}
+
+/* ---------------------------------------------------------------- title */
+.section-title span {
+  font-family: var(--font-poppins);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.section-title h3 {
+  font-weight: 700;
+  font-size: 30px;
+}
+@media (max-width: 1024px) {
+  .section-title h3 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 768px) {
+  .section-title h3 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 480px) {
+  .section-title h3 {
+    font-size: 20px;
+  }
+}
+
+/* ---------------------------------------------------------------- button */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  padding: 12px 44px;
+  border-radius: 50px;
+  font-family: var(--font-poppins);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.btn-accent:hover {
+  background: transparent;
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .btn-accent {
+    padding: 11px 32px;
+    font-size: 14px;
+  }
+}
+
+/* ---------------------------------------------------------------- hero */
+.hero-job {
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.2;
+  background-image: linear-gradient(110deg, #d1701f 0%, #e84393 38%, #6c5ce7 72%, #0984e3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+@media (max-width: 1200px) {
+  .hero-job {
+    font-size: 58px;
+  }
+}
+@media (max-width: 1024px) {
+  .hero-job {
+    font-size: 48px;
+  }
+}
+@media (max-width: 768px) {
+  .hero-job {
+    font-size: 40px;
+  }
+}
+@media (max-width: 480px) {
+  .hero-job {
+    font-size: 32px;
+  }
+}
+
+.morph-avatar {
+  animation: morph 8s ease-in-out infinite 1s;
+  box-shadow: inset 0 0 0 18px rgba(255, 255, 255, 0.3);
+  background-size: cover;
+  background-position: center;
+}
+@media (max-width: 768px) {
+  .morph-avatar {
+    box-shadow: inset 0 0 0 12px rgba(255, 255, 255, 0.3);
+  }
+}
+@keyframes morph {
+  0%,
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+}
+
+/* ---------------------------------------------------------------- about */
+.experience-year {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  font-family: var(--font-poppins);
+  background-image: linear-gradient(90deg, #d1701f, #5e9e9f, #9200ee, #d1701f);
+  background-size: 1000px 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: experience 25s linear infinite;
+}
+@keyframes experience {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -1000px 0;
+  }
+}
+.rotate-slow {
+  animation: rotate 25s linear infinite;
+}
+@keyframes rotate {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* ---------------------------------------------------------------- progress */
+.progress-bar {
+  width: 0;
+  transition: width 2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* ---------------------------------------------------------------- portfolio */
+.pf-card:hover {
+  animation: hoverPop 0.4s;
+}
+.pf-media {
+  position: relative;
+  border-radius: 10px;
+  isolation: isolate;
+}
+.pf-media::before,
+.pf-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  z-index: -1;
+  transition: all 0.2s 0.2s;
+}
+.pf-media::before {
+  background: #000;
+}
+.pf-media::after {
+  background: var(--accent);
+}
+.pf-card:hover .pf-media::before {
+  transform: translate(-20px, -20px);
+  animation: slick-hover-2 3s 0.4s linear infinite;
+}
+.pf-card:hover .pf-media::after {
+  transform: translate(20px, 20px);
+  animation: slick-hover 3s 0.4s linear infinite reverse;
+}
+@keyframes hoverPop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  33% {
+    transform: scale(1.05);
+  }
+  66% {
+    transform: scale(0.9);
+  }
+}
+@keyframes slick-hover {
+  0% {
+    transform: translate(20px, 20px);
+  }
+  25% {
+    transform: translate(-20px, 20px);
+  }
+  50% {
+    transform: translate(-20px, -20px);
+  }
+  75% {
+    transform: translate(20px, -20px);
+  }
+  100% {
+    transform: translate(20px, 20px);
+  }
+}
+@keyframes slick-hover-2 {
+  0% {
+    transform: translate(-20px, -20px);
+  }
+  25% {
+    transform: translate(20px, -20px);
+  }
+  50% {
+    transform: translate(20px, 20px);
+  }
+  75% {
+    transform: translate(-20px, 20px);
+  }
+  100% {
+    transform: translate(-20px, -20px);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------------------------------------------------------------- hero entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes heroZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.hero-enter {
+  opacity: 0;
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-avatar-enter {
+  opacity: 0;
+  animation: heroZoomIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+}
+
+/* ---------------------------------------------------------------- reveal */
+.reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 0.85s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal[data-dir="up"] {
+  transform: translateY(55px);
+}
+.reveal[data-dir="down"] {
+  transform: translateY(-55px);
+}
+.reveal[data-dir="left"] {
+  transform: translateX(-65px);
+}
+.reveal[data-dir="right"] {
+  transform: translateX(65px);
+}
+.reveal[data-dir="zoom"] {
+  transform: scale(0.92) translateY(24px);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  pointer-events: none;
+}
+.preloader::before,
+.preloader::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: #000;
+  transition: width 0.45s cubic-bezier(0.77, 0, 0.175, 1) 0.25s;
+}
+.preloader::before {
+  left: 0;
+}
+.preloader::after {
+  right: 0;
+}
+.preloader.is-done::before,
+.preloader.is-done::after {
+  width: 0;
+}
+.loader-line {
+  margin: auto;
+  width: 1px;
+  height: 250px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+.preloader.is-done .loader-line {
+  opacity: 0;
+}
+.loader-line::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 0;
+  transform: translateY(-50%);
+  background: #fff;
+  animation: lineheight 650ms ease-in-out forwards;
+}
+@keyframes lineheight {
+  from {
+    height: 0%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- cursor */
+html[data-magic-cursor="hide"] .cursor-inner,
+html[data-magic-cursor="hide"] .cursor-outer {
+  display: none !important;
+}
+.cursor-inner,
+.cursor-outer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: 100;
+  transform: translate3d(-100px, -100px, 0);
+}
+.cursor-inner {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--accent);
+  transition:
+    width 0.3s,
+    height 0.3s,
+    margin 0.3s,
+    opacity 0.3s;
+}
+.cursor-inner.is-hover {
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px;
+  opacity: 0.3;
+}
+.cursor-outer {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1px solid var(--accent);
+  transition:
+    opacity 0.3s,
+    transform 0.12s ease-out;
+}
+.cursor-outer.is-hover {
+  opacity: 0;
+}
+@media (hover: none), (max-width: 1040px) {
+  .cursor-inner,
+  .cursor-outer {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- responsive dock & controls */
+.floating-dock-pill {
+  max-width: calc(100vw - 16px);
+}
+@media (max-width: 480px) {
+  .floating-dock-pill {
+    gap: 3px;
+    padding: 5px 7px;
+  }
+  .floating-dock-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .floating-dock-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (max-width: 768px) {
+  .scroll-top-btn {
+    bottom: 76px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (hover: none) {
+  .dock-tooltip {
+    display: none;
+  }
+  .pf-card:hover .pf-media::before,
+  .pf-card:hover .pf-media::after {
+    transform: none;
+  }
 }
